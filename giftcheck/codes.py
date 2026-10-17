@@ -9,7 +9,8 @@ DEFAULT_ALPHABET = (
     "0123456789"
 )
 
-GIFT_BASE = "https://discord.gift"
+GIFT_BASE = "https://discord.com/gifts"      # was https://discord.gift
+GIFT_BASE_SHORT = "https://discord.gift"     # keep for alias output
 
 
 def make_link(code: str, base: str = GIFT_BASE) -> str:
@@ -62,10 +63,11 @@ class CodeSource:
     def _from_file(self) -> Iterator[str]:
         with open(self.cfg.codes_file, "r", encoding="utf-8") as fh:
             for line in fh:
+                line = line.split("?")[0].split("#")[0]
+                line = "".join(c for c in line if c.isalnum())
                 line = line.strip()
                 if not line or line.startswith("#"):
                     continue
-                # Accept full URLs or bare codes.
                 if "/" in line:
                     line = line.rstrip("/").rsplit("/", 1)[-1]
                 yield line

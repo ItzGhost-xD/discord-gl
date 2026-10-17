@@ -47,7 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("-n", "--count", type=int, default=100,
                    help="How many codes to generate (0 = unlimited)")
-    p.add_argument("-l", "--length", type=int, default=16,
+    p.add_argument("-l", "--length", type=int, default=24,
                    help="Total code length (Discord uses 16 or 24)")
     p.add_argument("--prefix", default="", help="Fixed prefix for every generated code")
     p.add_argument("--alphabet", default=DEFAULT_ALPHABET, help="Character set to sample from")
@@ -67,6 +67,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--only-hits", action="store_true",
                    help="Write only 200-response codes to the main file")
     p.add_argument("--seed", type=int, help="Seed for reproducible random codes")
+    p.add_argument("-l", "--length", type=int, default=24,
+                help="Total code length (24 = current, 16 = legacy)")
+    p.add_argument("--link-base", default="https://discord.com/gifts")
     p.add_argument("--sequential", action="store_true",
                    help="Enumerate codes in base-N order instead of randomly")
     p.add_argument("--start-index", type=int, default=0,
